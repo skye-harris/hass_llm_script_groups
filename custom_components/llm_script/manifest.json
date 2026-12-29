@@ -1,15 +1,18 @@
 {
   "domain": "llm_script",
   "name": "LLM Script Groups",
+  "after_dependencies": ["llm", "script"],
+  "categories": ["ai_voice"],
   "codeowners": ["@skye-harris"],
   "config_flow": true,
   "dependencies": ["llm", "script"],
   "documentation": "https://github.com/skye-harris/hass_llm_script_groups",
   "integration_type": "service",
   "iot_class": "calculated",
+  "issue_tracker": "https://github.com/skye-harris/hass_llm_script_groups/issues",
   "loggers": [
     "custom_components.llm_script"
   ],
   "requirements": [],
-  "version": "0.1.0"
+  "version": "1.0.0"
 }

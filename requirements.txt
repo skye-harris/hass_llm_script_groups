@@ -1,9 +1,9 @@
-homeassistant==2026.12.3
-pytest-homeassistant==2026.12.3
+homeassistant>=2026.12.3
+pytest-homeassistant>=2026.12.3
 pytest
 pytest-asyncio
 pytest-cov
 ruff
 flake8
-habluetooth<10
+habluetooth
 voluptuous
