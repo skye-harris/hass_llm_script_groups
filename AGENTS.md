@@ -4,19 +4,27 @@
 
 - **Virtualenv: `.venv-container/`** (Python 3.14) — this is the venv to use
   for everything in this repo. Do not use a system Python or create another
-  one. It was created with `python3.14 -m venv .venv-container` and contains
-  `homeassistant==2026.12.3`, `pytest-homeassistant==2026.12.3`, `pytest`,
-  `pytest-asyncio`, `pytest-cov`, `ruff` and `habluetooth<10` (pinned below 10
-  because pytest-homeassistant patches `habluetooth.util.recover_adapter`,
-  which was renamed in habluetooth 10).
-- Recreate if ever missing:
+  one. Recreate if ever missing (or to match CI exactly):
   `python3.14 -m venv .venv-container && .venv-container/bin/python -m pip install -r requirements.txt`
+- **Dependencies float on purpose** — `requirements.txt` uses `>=` ranges
+  (`homeassistant>=2026.12.3`, `pytest-homeassistant>=2026.12.3`) and leaves
+  `habluetooth` uncapped (pytest-homeassistant pins its own compatible
+  version, e.g. `habluetooth==7.2.1` for 2026.12.4). Do NOT tighten these
+  back to `==` pins: we want CI to fail when things upstream change — a new
+  HA / pytest-homeassistant / dependency release that breaks the suite is
+  the intended early-warning signal, not noise. When CI goes red after an
+  upstream bump, adapt the integration/tests to the new API; don't re-pin
+  to silence it.
+- `flake8` is in `requirements.txt` because the `python-app` workflow's lint
+  step runs it and GitHub runners don't preinstall it — don't drop it.
 - Reference repos on this machine:
   - `/src/llm_intents` — the integration this project is modelled on
     (API-per-entry registration, config flow style, test layout, house style).
   - `/src/homeassistant-core` — HA core source (2027.1.0.dev0). Note the
-    installed runtime here is the stable PyPI `homeassistant` 2026.12.3 in
-    `.venv-container`; check the venv's copy when in doubt about API shape.
+    installed runtime here is the stable PyPI `homeassistant` that
+    `requirements.txt` currently resolves to (2026.12.4 at the time of
+    writing) in `.venv-container`; check the venv's copy when in doubt about
+    API shape.
 
 ## Commands
 
