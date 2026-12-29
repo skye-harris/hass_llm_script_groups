@@ -4,5 +4,6 @@ pytest
 pytest-asyncio
 pytest-cov
 ruff
+flake8
 habluetooth<10
 voluptuous
