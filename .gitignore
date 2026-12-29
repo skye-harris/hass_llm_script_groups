@@ -1,0 +1,21 @@
+# Python virtual environments
+.venv/
+.venv-container/
+
+# Ignore all Python cache folders
+**/__pycache__/
+
+# coverage
+.coverage
+htmlcov/
+coverage.xml
+
+# tool caches
+.pytest_cache/
+.ruff_cache/
+
+/.idea/
+
+# pytest-homeassistant staging dir (hass fixture config path; the real
+# script-component test regenerates bundled blueprints here on every run)
+tests/testing_config/

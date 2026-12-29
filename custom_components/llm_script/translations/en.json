@@ -1,0 +1,41 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "New script group",
+        "data": {
+          "name": "Name",
+          "scripts": "Scripts",
+          "api_prompt": "API prompt (optional)"
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "A script group with this name already exists."
+    },
+    "error": {
+      "invalid_name": "Please enter a name for the script group.",
+      "no_scripts": "Select at least one script.",
+      "scripts_missing": "One or more of the selected scripts no longer exist. Re-select your scripts.",
+      "name_in_use": "Another script group with this name already exists."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure script group",
+        "data": {
+          "name": "Name",
+          "scripts": "Scripts",
+          "api_prompt": "API prompt (optional)"
+        }
+      }
+    },
+    "error": {
+      "invalid_name": "Please enter a name for the script group.",
+      "no_scripts": "Select at least one script.",
+      "scripts_missing": "One or more of the selected scripts no longer exist. Re-select your scripts.",
+      "name_in_use": "Another script group with this name already exists."
+    }
+  }
+}

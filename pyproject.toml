@@ -1,0 +1,53 @@
+[tool.mypy]
+exclude = [".venv/", ".venv-container/"]
+platform = "linux"
+show_error_codes = true
+follow_imports = "normal"
+local_partial_types = true
+strict_equality = true
+no_implicit_optional = true
+warn_incomplete_stub = true
+warn_redundant_casts = true
+warn_unused_configs = true
+warn_unused_ignores = true
+disable_error_code = ["import-untyped"]
+extra_checks = false
+check_untyped_defs = true
+disallow_incomplete_defs = true
+disallow_subclassing_any = true
+disallow_untyped_calls = true
+disallow_untyped_decorators = true
+disallow_untyped_defs = true
+warn_return_any = true
+warn_unreachable = true
+
+[tool.ruff]
+target-version = "py314"
+exclude = [".venv", ".venv-container", "__pycache__"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "TD002",
+    "TD003",
+    "FIX002",
+    "COM812",
+    "ISC001",
+    "CPY001",
+    "ARG001",
+    # The base ConfigFlow signature mandates the config_entry parameter of
+    # async_get_options_flow, but the modern options-flow pattern resolves
+    # the entry via the flow's own config_entry property, leaving it unused.
+    "ARG004",
+    "D203",
+    "D213",
+    # Moving imports into type-checking blocks can mess with pytest.patch()
+    # and with runtime annotation evaluation (dataclasses, get_type_hints),
+    # so these stay as regular imports, matching Home Assistant core.
+    "TC001",
+    "TC002",
+    "TC003",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "PLR2004", "SLF001"]

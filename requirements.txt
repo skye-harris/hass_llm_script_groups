@@ -1,0 +1,8 @@
+homeassistant==2026.12.3
+pytest-homeassistant==2026.12.3
+pytest
+pytest-asyncio
+pytest-cov
+ruff
+habluetooth<10
+voluptuous

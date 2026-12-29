@@ -1,0 +1,15 @@
+{
+  "domain": "llm_script",
+  "name": "LLM Script Groups",
+  "codeowners": ["@skye-harris"],
+  "config_flow": true,
+  "dependencies": ["llm", "script"],
+  "documentation": "https://github.com/skye-harris/hass_llm_script_groups",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "loggers": [
+    "custom_components.llm_script"
+  ],
+  "requirements": [],
+  "version": "0.1.0"
+}
